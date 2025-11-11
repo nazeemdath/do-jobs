@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 250 100% 98%;
+    --foreground: 260 60% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 60% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 60% 15%;
+
+    --primary: 265 85% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-light: 265 85% 75%;
+    --primary-dark: 265 85% 45%;
+
+    --secondary: 250 70% 95%;
+    --secondary-foreground: 265 70% 40%;
+
+    --muted: 250 40% 92%;
+    --muted-foreground: 260 25% 50%;
+
+    --accent: 280 80% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 30% 88%;
+    --input: 250 30% 90%;
+    --ring: 265 85% 58%;
+
+    --radius: 1rem;
+
+    /* Mobile-optimized gradients and shadows */
+    --gradient-primary: linear-gradient(135deg, hsl(265 85% 58%), hsl(280 80% 65%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(250 60% 98%));
+    --gradient-accent: linear-gradient(120deg, hsl(265 85% 58%), hsl(280 80% 65%));
+    
+    --shadow-sm: 0 1px 3px hsl(265 85% 58% / 0.08);
+    --shadow-md: 0 4px 12px hsl(265 85% 58% / 0.12);
+    --shadow-lg: 0 8px 24px hsl(265 85% 58% / 0.16);
+    --shadow-card: 0 2px 8px hsl(265 85% 58% / 0.08);
+    --shadow-hover: 0 4px 16px hsl(265 85% 58% / 0.2);
+
+    /* Mobile-friendly spacing */
+    --spacing-touch: 44px; /* Minimum touch target */
+    --spacing-comfortable: 56px;
+
+    --sidebar-background: 265 85% 58%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 265 85% 58%;
+    --sidebar-accent: 265 85% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 265 85% 50%;
+    --sidebar-ring: 280 80% 65%;
+  }
+
+  .dark {
+    --background: 260 50% 8%;
+    --foreground: 250 100% 98%;
+
+    --card: 260 40% 12%;
+    --card-foreground: 250 100% 98%;
+
+    --popover: 260 40% 12%;
+    --popover-foreground: 250 100% 98%;
+
+    --primary: 265 85% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-light: 265 85% 75%;
+    --primary-dark: 265 85% 45%;
+
+    --secondary: 260 40% 18%;
+    --secondary-foreground: 250 100% 98%;
+
+    --muted: 260 30% 20%;
+    --muted-foreground: 250 40% 70%;
+
+    --accent: 280 80% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 30% 20%;
+    --input: 260 30% 20%;
+    --ring: 265 85% 58%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(265 85% 58%), hsl(280 80% 65%));
+    --gradient-card: linear-gradient(180deg, hsl(260 40% 12%), hsl(260 35% 15%));
+    --gradient-accent: linear-gradient(120deg, hsl(265 85% 58%), hsl(280 80% 65%));
+    
+    --shadow-sm: 0 1px 3px hsl(265 85% 58% / 0.12);
+    --shadow-md: 0 4px 12px hsl(265 85% 58% / 0.18);
+    --shadow-lg: 0 8px 24px hsl(265 85% 58% / 0.24);
+    --shadow-card: 0 2px 8px hsl(265 85% 58% / 0.12);
+    --shadow-hover: 0 4px 16px hsl(265 85% 58% / 0.3);
+
+    --sidebar-background: 265 85% 58%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 265 85% 58%;
+    --sidebar-accent: 265 85% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 265 85% 50%;
+    --sidebar-ring: 280 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Mobile-optimized scrollbar hiding */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe area for mobile devices */
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Mobile-first utility classes */
+@layer utilities {
+  .touch-target {
+    min-height: var(--spacing-touch);
+    min-width: var(--spacing-touch);
+  }
+
+  .comfortable-target {
+    min-height: var(--spacing-comfortable);
+    min-width: var(--spacing-comfortable);
+  }
+
+  /* Animation utilities */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  /* Grid background pattern */
+  .bg-grid-white\/\[0\.05\] {
+    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1' height='1' fill='white' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
